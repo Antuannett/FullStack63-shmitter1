@@ -1,14 +1,20 @@
+/*
+type State = {
+        avatar: string,
+        name: string
+
+}
+*/
+
 import {CHANGE_AVATAR, CHANGE_NAME} from "../actions/userActions.js";
 
-export const userReducer = (user, action) => {
+export const userReducer = (state, action) => {
     switch (action.type) {
         case CHANGE_AVATAR:
-            return {...user, avatar: action.payload || user.avatar};
+            return {...state, avatar: action.payload || state.avatar};
         case CHANGE_NAME:
-            return {...user, name: action.payload || user.name};
+            return {...state, name: action.payload || state.name};
         default:
-            return user;
+            return state;
     }
 }
-
-export default userReducer;

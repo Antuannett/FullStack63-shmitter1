@@ -1,6 +1,3 @@
-import userReducer from "./userReducer.js";
-import statsReducer from "./statsReducer.js";
-
 /*
 type State = {
     user: {
@@ -17,9 +14,12 @@ type State = {
 
 */
 
-export const shmitterReducer = (state, action) => {
+import {userReducer} from "./userReducer.js";
+import {statsReducer} from "./statsReducer.js";
+
+export const rootReducer = (state, action) => {
     return {
         user: userReducer(state.user, action),
-        stats: statsReducer(state.stats, action)
+        stats: statsReducer(state.stats, action),
     }
 }

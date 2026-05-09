@@ -1,14 +1,19 @@
+/*
+type State = {
+        followers: number,
+        following: number
+}
+*/
+
 import {CHANGE_STATS} from "../actions/statsActions.js";
 
-export const statsReducer = (stats, action) => {
-    switch (action.type) {
+export const statsReducer = (state, action) => {
+    switch(action.type) {
         case CHANGE_STATS: {
-            const res = stats[action.payload.statsType] + action.payload.sum;
-            return {...stats, [action.payload.statsType]: res < 0 ? 0 : res};
+            const res = state[action.payload.statsType] + action.payload.sum;
+            return {...state, [action.payload.statsType]: res < 0 ? 0 : res};
         }
         default:
-            return stats;
+            return state;
     }
 }
-
-export default statsReducer;
